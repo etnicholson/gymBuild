@@ -1,0 +1,18 @@
+{
+  "mcpServers": {
+    "exercises": {
+      "command": "npx",
+      "args": ["-y", "exercises-mcp"]
+    },
+    "strength-training": {
+      "command": "uvx",
+      "args": [
+        "--with",
+        "mcp<2",
+        "--from",
+        "strength-training-mcp",
+        "strength-training-mcp"
+      ]
+    }
+  }
+}

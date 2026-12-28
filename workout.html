@@ -1,0 +1,915 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Home Gym Exercises — 3-Day Bench &amp; Dumbbell Plan</title>
+  <style>
+    :root {
+      --bg: #0f1115;
+      --surface: #171a21;
+      --surface-2: #1f242e;
+      --border: #2a3140;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --warn: #f59e0b;
+      --radius: 14px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.45;
+      padding-bottom: 56px;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(15, 17, 21, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 24px;
+    }
+
+    .header-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    h1 {
+      font-size: 1.15rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+    .sub {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .pill-group {
+      display: inline-flex;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 3px;
+      gap: 3px;
+    }
+
+    button {
+      font: inherit;
+      cursor: pointer;
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      padding: 6px 11px;
+      border-radius: 7px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      transition: background 0.15s, color 0.15s;
+    }
+    button:hover { color: var(--text); }
+    button.active {
+      background: var(--accent);
+      color: #07131d;
+    }
+
+    main {
+      max-width: 1200px;
+      margin: 26px auto 0;
+      padding: 0 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 36px;
+    }
+
+    .day-section.hidden { display: none; }
+
+    .day-heading {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      padding-bottom: 12px;
+      margin-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+    }
+    .day-heading h2 {
+      font-size: 1.35rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+    .day-tag {
+      font-size: 0.82rem;
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+      gap: 16px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .thumb-link {
+      position: relative;
+      display: block;
+      aspect-ratio: 16 / 9;
+      background: #000;
+      overflow: hidden;
+    }
+    .thumb-link img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      opacity: 0.9;
+      transition: transform 0.25s, opacity 0.2s;
+    }
+    .thumb-link:hover img { transform: scale(1.03); opacity: 1; }
+
+    .play-badge {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(to top, rgba(0,0,0,0.55), transparent 55%);
+    }
+    .play-circle {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: rgba(239, 68, 68, 0.92);
+      display: grid;
+      place-items: center;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.45);
+      transition: transform 0.15s;
+    }
+    .thumb-link:hover .play-circle { transform: scale(1.08); }
+    .play-triangle {
+      width: 0;
+      height: 0;
+      border-left: 15px solid #fff;
+      border-top: 9px solid transparent;
+      border-bottom: 9px solid transparent;
+      margin-left: 3px;
+    }
+
+    .num-chip {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background: rgba(15, 17, 21, 0.85);
+      border: 1px solid rgba(255,255,255,0.16);
+      color: #fff;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+
+    .sets-chip {
+      position: absolute;
+      bottom: 10px;
+      right: 10px;
+      background: rgba(15, 17, 21, 0.88);
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      color: #bae6fd;
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 8px;
+    }
+
+    .card-body {
+      padding: 15px 16px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      flex: 1;
+    }
+
+    .card-title {
+      font-size: 1.02rem;
+      font-weight: 700;
+      line-height: 1.25;
+    }
+
+    .muscles {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .muscle-tag {
+      font-size: 0.72rem;
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .cues {
+      padding-left: 17px;
+      font-size: 0.84rem;
+      color: #cbd5e1;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .card-footer {
+      margin-top: auto;
+      padding-top: 10px;
+      border-top: 1px solid rgba(42, 49, 64, 0.65);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.79rem;
+    }
+
+    .footer-links {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .card-footer a,
+    .guide-trigger {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 600;
+      padding: 0;
+      font-size: 0.79rem;
+    }
+    .card-footer a:hover,
+    .guide-trigger:hover { text-decoration: underline; color: #7dd3fc; }
+
+    .rest-note {
+      color: var(--muted);
+      font-size: 0.77rem;
+    }
+
+    /* Clean In-Page Guide Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(5, 7, 11, 0.78);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 60;
+    }
+    .modal-backdrop.open { display: flex; }
+
+    .modal {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      max-width: 600px;
+      width: 100%;
+      max-height: 88vh;
+      overflow-y: auto;
+      padding: 22px 24px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6);
+    }
+
+    .modal-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .modal h3 { font-size: 1.25rem; line-height: 1.2; }
+    .close-btn {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 4px 10px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+    }
+
+    .modal-section { margin-top: 14px; }
+    .modal-section h4 {
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+    .modal-section ul,
+    .modal-section ol {
+      padding-left: 18px;
+      font-size: 0.88rem;
+      color: #cbd5e1;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .modal-callout {
+      margin-top: 14px;
+      padding: 10px 12px;
+      border-radius: 8px;
+      background: rgba(245, 158, 11, 0.09);
+      border-left: 3px solid var(--warn);
+      font-size: 0.85rem;
+      color: #e2e8f0;
+    }
+
+    .modal-actions {
+      margin-top: 18px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .modal-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 8px 13px;
+      border-radius: 9px;
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+    .modal-link:hover { border-color: var(--accent); color: #bae6fd; }
+    .modal-link.primary { background: var(--accent); color: #07131d; border-color: transparent; }
+    .modal-link.primary:hover { background: #67d0fc; color: #07131d; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <div>
+        <h1>Home Gym Exercise Guide</h1>
+        <div class="sub">Bench + Dumbbells &middot; 3-Day Split &middot; 4 Sets Each &middot; Click any video or form guide</div>
+      </div>
+
+      <div class="controls">
+        <div class="pill-group" id="dayFilter" aria-label="Filter day">
+          <button class="active" data-day="all">All 3 Days</button>
+          <button data-day="day1">Day 1</button>
+          <button data-day="day2">Day 2</button>
+          <button data-day="day3">Day 3</button>
+        </div>
+
+        <div class="pill-group" id="benchToggle" aria-label="Bench type">
+          <button class="active" data-bench="adjustable">Adjustable Bench</button>
+          <button data-bench="flat">Flat Bench</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="content"></main>
+
+  <div class="modal-backdrop" id="modalBackdrop" role="dialog" aria-modal="true">
+    <div class="modal" id="modalBody"></div>
+  </div>
+
+  <script>
+    const SPLIT = [
+      {
+        id: "day1",
+        title: "Day 1 — Chest & Triceps",
+        tag: "Push · 5 Exercises × 4 Sets",
+        exercises: [
+          {
+            adjustable: {
+              name: "Incline Dumbbell Press",
+              sets: "4 × 8–10",
+              rest: "Rest 90–120s",
+              muscles: ["Upper Chest", "Front Shoulders", "Triceps"],
+              youtubeId: "8fXfwG4ftaQ",
+              guideUrl: "https://weighttraining.guide/exercises/incline-dumbbell-bench-press/",
+              guideSource: "WeightTraining.guide",
+              cues: [
+                "Set bench to 30–45°; pin shoulder blades back and down.",
+                "Lower dumbbells to chest level with elbows angled 45–60° (not flared 90°).",
+                "Press straight up without clanking weights or bouncing at the bottom."
+              ],
+              breathing: "Inhale as you lower the dumbbells; exhale as you press up.",
+              mistakes: [
+                "Setting the bench steeper than 45°, which turns it into a shoulder press.",
+                "Flaring elbows out to 90° or bouncing the weights at the bottom."
+              ]
+            },
+            flat: {
+              name: "One-Arm Dumbbell Bench Press",
+              sets: "4 × 8–10 / side",
+              rest: "Rest 75–90s",
+              muscles: ["Chest", "Anti-Rotation Core", "Triceps"],
+              youtubeId: "SrrZF7-1Cbo",
+              guideUrl: "https://weighttraining.guide/exercises/one-arm-hammer-grip-dumbbell-bench-press/",
+              guideSource: "WeightTraining.guide",
+              cues: [
+                "Start 20–30% lighter than two-arm press; free hand on stomach or bench edge.",
+                "Brace abs hard so both shoulder blades and hips stay square to the bench.",
+                "Press straight up with wrist stacked over elbow, then switch sides."
+              ],
+              breathing: "Inhale and brace before pressing; exhale at lockout.",
+              mistakes: [
+                "Letting your opposite shoulder or hip lift off the bench.",
+                "Going too heavy before your core can hold steady without twisting."
+              ]
+            }
+          },
+          {
+            name: "Close-Grip Dumbbell Press (Crush Press)",
+            sets: "4 × 8–10",
+            rest: "Rest 90s",
+            muscles: ["Triceps", "Inner Chest", "Shoulders"],
+            youtubeId: "eebXpmPGy2Y",
+            guideUrl: "https://www.strengthlog.com/close-grip-bench-press/",
+            guideSource: "StrengthLog",
+            cues: [
+              "Press both dumbbells tightly together palms-in over your chest.",
+              "Lower them together as one unit keeping elbows tucked near your ribs.",
+              "Maintain inward squeeze all the way back to lockout."
+            ],
+            breathing: "Inhale on the way down; exhale as you press up.",
+            mistakes: [
+              "Letting the dumbbells drift apart on the descent (turns into a standard press).",
+              "Flaring elbows wide instead of keeping them tucked by your ribs."
+            ]
+          },
+          {
+            name: "Straight-Arm Dumbbell Pullover",
+            sets: "4 × 10–12",
+            rest: "Rest 75s",
+            muscles: ["Chest Stretch", "Lats", "Triceps Long Head"],
+            youtubeId: "Sgyn8Dc7QWs",
+            guideUrl: "https://www.strengthlog.com/dumbbell-pullover/",
+            guideSource: "StrengthLog",
+            cues: [
+              "Hold ONE lighter dumbbell with both palms over your chest; keep a slight fixed elbow bend.",
+              "Brace ribs down and arc smoothly behind your head to a comfortable stretch.",
+              "Pause lightly without bouncing, then pull back over your chest."
+            ],
+            breathing: "Inhale deeply lowering behind your head; exhale pulling back over your chest.",
+            mistakes: [
+              "Using a pressing weight—the long lever arm needs a noticeably lighter dumbbell.",
+              "Letting your ribcage flare up off the bench or bouncing out of the stretch."
+            ]
+          },
+          {
+            name: "Tate Press",
+            sets: "4 × 10–12",
+            rest: "Rest 60–75s",
+            muscles: ["Triceps"],
+            youtubeId: "cCSxFRaN2Kg",
+            guideUrl: "https://www.strengthlog.com/tate-press/",
+            guideSource: "StrengthLog",
+            cues: [
+              "Lie flat with palms facing your feet and elbows rotated OUTWARD to the sides.",
+              "Keep upper arms still while lowering dumbbell ends until they nearly touch your chest.",
+              "Pause briefly without bouncing, then extend straight back up."
+            ],
+            breathing: "Inhale lowering toward your chest; exhale extending back up.",
+            mistakes: [
+              "Letting elbows drift inward toward your head (turns it into a skullcrusher).",
+              "Bouncing dumbbells off your chest or bending your wrists backward."
+            ]
+          },
+          {
+            name: "Tricep Dumbbell Kickback",
+            sets: "4 × 12–15 / side",
+            rest: "Rest 60s",
+            muscles: ["Triceps (Peak Squeeze)"],
+            youtubeId: "3Bv1n7-DN7c",
+            guideUrl: "https://weighttraining.guide/exercises/triceps-dumbbell-kickback/",
+            guideSource: "WeightTraining.guide",
+            cues: [
+              "Brace one hand and knee on the bench with a flat back; upper arm parallel to floor.",
+              "Pin upper arm completely still and extend forearm back to full lockout.",
+              "Squeeze hard for 1 second at the top without swinging."
+            ],
+            breathing: "Exhale extending back; inhale lowering under control.",
+            mistakes: [
+              "Dropping or swinging your upper arm instead of keeping it pinned parallel to the floor.",
+              "Using a dumbbell too heavy to pause cleanly at full lockout."
+            ]
+          }
+        ]
+      },
+      {
+        id: "day2",
+        title: "Day 2 — Back & Biceps",
+        tag: "Pull · 5 Exercises × 4 Sets",
+        exercises: [
+          {
+            name: "One-Arm Dumbbell Row",
+            sets: "4 × 8–10 / side",
+            rest: "Rest 90s",
+            muscles: ["Middle Back", "Lats", "Biceps"],
+            youtubeId: "qN54-QNO1eQ",
+            guideUrl: "https://www.strengthlog.com/dumbbell-row/",
+            guideSource: "StrengthLog",
+            cues: [
+              "Brace one hand and knee on the flat bench with a neutral spine.",
+              "Lead with your elbow close to your ribs and pull toward your HIP (not armpit).",
+              "Squeeze shoulder blade at top and lower slowly over 2–3 seconds."
+            ],
+            breathing: "Exhale pulling up; inhale lowering down.",
+            mistakes: [
+              "Twisting your torso to heave the weight up.",
+              "Pulling toward your armpit instead of your hip or dropping fast."
+            ]
+          },
+          {
+            adjustable: {
+              name: "Dumbbell Incline Row",
+              sets: "4 × 8–10",
+              rest: "Rest 90s",
+              muscles: ["Middle Back", "Lats", "Biceps"],
+              youtubeId: "2LxN3_3atps",
+              guideUrl: "https://www.strengthlog.com/chest-supported-dumbbell-row/",
+              guideSource: "StrengthLog",
+              cues: [
+                "Lie face down on a 30–45° incline bench with chest glued to the pad.",
+                "Drive elbows back toward your ribs without shrugging shoulders up.",
+                "Squeeze shoulder blades at the top and lower to a full arm hang."
+              ],
+              breathing: "Exhale pulling up; inhale lowering down.",
+              mistakes: [
+                "Lifting your chest off the pad to yank heavy dumbbells.",
+                "Shrugging shoulders toward your ears or craning your neck up."
+              ]
+            },
+            flat: {
+              name: "Bent-Over Two-DB Row (Palms In)",
+              sets: "4 × 8–10",
+              rest: "Rest 90s",
+              muscles: ["Middle Back", "Lats", "Biceps"],
+              youtubeId: "KIdzT7ZJT0o",
+              guideUrl: "https://weighttraining.guide/exercises/bent-over-dumbbell-row/",
+              guideSource: "WeightTraining.guide",
+              cues: [
+                "Hinge hips to ~45° with flat back, palms facing each other.",
+                "Brush elbows past your ribs pulling toward your hip crease.",
+                "Keep torso angle locked—don't stand upright mid-set."
+              ],
+              breathing: "Exhale pulling up; inhale lowering down.",
+              mistakes: [
+                "Rising upright as fatigue builds instead of holding the 45° hinge.",
+                "Rounding your lower back or flaring elbows wide."
+              ]
+            }
+          },
+          {
+            name: "Seated Bent-Over Rear Delt Raise",
+            sets: "4 × 12–15",
+            rest: "Rest 60s",
+            muscles: ["Rear Shoulders", "Upper Back"],
+            youtubeId: "p1yQnTNE808",
+            guideUrl: "https://www.strengthlog.com/reverse-dumbbell-flyes/",
+            guideSource: "StrengthLog",
+            cues: [
+              "Sit on bench edge, hinge chest close to thighs with light dumbbells.",
+              "Keep a slight fixed elbow bend and lead with elbows out to shoulder height.",
+              "Stay hinged forward—zero torso swing or trap shrugging."
+            ],
+            breathing: "Exhale raising out; inhale lowering.",
+            mistakes: [
+              "Going too heavy so momentum and upper traps take over.",
+              "Lifting your chest up off your thighs during the raise."
+            ]
+          },
+          {
+            adjustable: {
+              name: "Incline Inner Biceps Curl",
+              sets: "4 × 10–12",
+              rest: "Rest 60–75s",
+              muscles: ["Biceps (Long Head)"],
+              youtubeId: "L9nnbFzdl3Y",
+              guideUrl: "https://www.strengthlog.com/incline-dumbbell-curl/",
+              guideSource: "StrengthLog",
+              cues: [
+                "Recline on a 45–60° bench with shoulders pinned back and arms angled slightly outward.",
+                "Curl straight up without letting elbows drift forward.",
+                "Lower all the way to a full bottom stretch every rep."
+              ],
+              breathing: "Exhale curling up; inhale lowering.",
+              mistakes: [
+                "Letting your elbows swing forward as the dumbbells rise.",
+                "Cutting the bottom stretch short."
+              ]
+            },
+            flat: {
+              name: "Seated Dumbbell Curl",
+              sets: "4 × 10–12",
+              rest: "Rest 60–75s",
+              muscles: ["Biceps"],
+              youtubeId: "BsULGO70tcU",
+              guideUrl: "https://www.strengthlog.com/dumbbell-curl/",
+              guideSource: "StrengthLog",
+              cues: [
+                "Sit tall on the edge of the bench with elbows tucked close to your sides.",
+                "Curl smoothly up without leaning back for momentum.",
+                "Squeeze at the top and lower all the way down under control."
+              ],
+              breathing: "Exhale curling up; inhale lowering.",
+              mistakes: [
+                "Leaning back to swing the dumbbells up.",
+                "Dropping the weights quickly instead of controlling the descent."
+              ]
+            }
+          },
+          {
+            name: "Alternate Hammer Curl",
+            sets: "4 × 10–12 / side",
+            rest: "Rest 60s",
+            muscles: ["Biceps", "Brachialis", "Forearms"],
+            youtubeId: "srVH-esa9-Q",
+            guideUrl: "https://www.strengthlog.com/hammer-curl/",
+            guideSource: "StrengthLog",
+            cues: [
+              "Stand tall with palms facing inward (neutral grip) and wrists straight.",
+              "Keep elbows pinned to your ribs and curl one arm at a time.",
+              "Control the lowering phase with zero body swing."
+            ],
+            breathing: "Exhale curling up; inhale lowering.",
+            mistakes: [
+              "Swinging hips or shoulders to get the dumbbell moving.",
+              "Letting wrists bend back under load."
+            ]
+          }
+        ]
+      },
+      {
+        id: "day3",
+        title: "Day 3 — Legs & Shoulders",
+        tag: "Lower Body + Delts · 5 Exercises × 4 Sets",
+        exercises: [
+          {
+            name: "Bulgarian Split Squat",
+            sets: "4 × 8–10 / leg",
+            rest: "Rest 90s",
+            muscles: ["Quadriceps", "Glutes", "Hamstrings"],
+            youtubeId: "YXZbptZtKCE",
+            guideUrl: "https://www.strengthlog.com/bulgarian-split-squat/",
+            guideSource: "StrengthLog",
+            cues: [
+              "Rear foot on bench (or floor for easier balance); start on your weaker leg first.",
+              "Keep torso tall and drop straight down until back knee hovers above floor.",
+              "Drive straight up through your front heel."
+            ],
+            breathing: "Inhale lowering down; exhale driving up.",
+            mistakes: [
+              "Standing too close to the bench so the front knee takes excess stress.",
+              "Bouncing the back knee off the floor or leaning heavily forward."
+            ]
+          },
+          {
+            name: "Dumbbell Romanian Deadlift (RDL)",
+            sets: "4 × 8–10",
+            rest: "Rest 90–120s",
+            muscles: ["Hamstrings", "Glutes", "Lower Back"],
+            youtubeId: "oQwnGfZFfzw",
+            guideUrl: "https://www.strengthlog.com/dumbbell-romanian-deadlift/",
+            guideSource: "StrengthLog",
+            cues: [
+              "Soft, fixed knee bend; push hips straight back keeping dumbbells close to thighs/shins.",
+              "Stop at a deep hamstring stretch—never round your lower back.",
+              "Drive hips forward and squeeze glutes to stand tall."
+            ],
+            breathing: "Inhale lowering; exhale driving hips forward.",
+            mistakes: [
+              "Bending knees too much and turning the hinge into a squat.",
+              "Rounding the lower back or letting dumbbells drift away from your legs."
+            ]
+          },
+          {
+            name: "Dumbbell Hip Thrust",
+            sets: "4 × 10–12",
+            rest: "Rest 75s",
+            muscles: ["Glutes", "Hamstrings"],
+            youtubeId: "29OfN4ztW_g",
+            guideUrl: "https://www.strengthlog.com/hip-thrust/",
+            guideSource: "StrengthLog",
+            cues: [
+              "Upper back braced on bench edge; folded towel under dumbbell on hip crease.",
+              "Drive through heels until hips are level (shins vertical, chin tucked).",
+              "Squeeze glutes hard for 1s without overarching your lower back."
+            ],
+            breathing: "Inhale at the bottom; exhale forcefully driving hips up.",
+            mistakes: [
+              "Hyperextending the lower back at lockout instead of finishing with your glutes.",
+              "Pushing through your toes or letting the bench slide backward."
+            ]
+          },
+          {
+            name: "Standing Dumbbell Press",
+            sets: "4 × 8–10",
+            rest: "Rest 90s",
+            muscles: ["Shoulders", "Triceps", "Core"],
+            youtubeId: "OM23fjJB3-0",
+            guideUrl: "https://www.strengthlog.com/dumbbell-shoulder-press/",
+            guideSource: "StrengthLog",
+            cues: [
+              "Squeeze glutes and brace abs hard so ribs stay stacked (no lower-back arch).",
+              "Press straight overhead with wrists stacked over elbows.",
+              "Lower under control back to shoulder height each rep."
+            ],
+            breathing: "Inhale and brace before pressing; exhale as dumbbells pass eye level.",
+            mistakes: [
+              "Arching the lower back to help push heavier weights overhead.",
+              "Pressing forward out in front of your face instead of straight up."
+            ]
+          },
+          {
+            name: "Side Lateral Raise",
+            sets: "4 × 12–15",
+            rest: "Rest 60s",
+            muscles: ["Side Shoulders"],
+            youtubeId: "Kl3LEzQ5Zqs",
+            guideUrl: "https://www.strengthlog.com/dumbbell-lateral-raise/",
+            guideSource: "StrengthLog",
+            cues: [
+              "Go light; keep shoulders pulled down and a soft bend in elbows.",
+              "Lead with elbows out to shoulder height—no higher (keeps traps out).",
+              "Pause briefly at top and lower slowly without swinging."
+            ],
+            breathing: "Exhale raising out; inhale lowering.",
+            mistakes: [
+              "Swinging your torso or using momentum to start the rep.",
+              "Lifting higher than shoulder level or shrugging your traps."
+            ]
+          }
+        ]
+      }
+    ];
+
+    let activeDay = "all";
+    let benchMode = "adjustable";
+    let renderedList = [];
+
+    function resolveEx(ex) {
+      return ex.adjustable ? ex[benchMode] : ex;
+    }
+
+    function openGuide(idx) {
+      const ex = renderedList[idx];
+      if (!ex) return;
+      const ytUrl = `https://www.youtube.com/watch?v=${ex.youtubeId}`;
+      const body = document.getElementById("modalBody");
+      body.innerHTML = `
+        <div class="modal-top">
+          <div>
+            <h3>${ex.name}</h3>
+            <div class="sub" style="margin-top:4px;">${ex.sets} &middot; ${ex.rest} &middot; ${ex.muscles.join(", ")}</div>
+          </div>
+          <button class="close-btn" id="closeModalBtn" aria-label="Close">✕</button>
+        </div>
+
+        <div class="modal-section">
+          <h4>Step-by-Step Cues</h4>
+          <ol>${ex.cues.map(c => `<li>${c}</li>`).join("")}</ol>
+        </div>
+
+        <div class="modal-section">
+          <h4>Breathing</h4>
+          <p style="font-size:0.88rem;color:#cbd5e1;">${ex.breathing}</p>
+        </div>
+
+        <div class="modal-callout">
+          <strong>Avoid These Mistakes:</strong>
+          <ul style="padding-left:18px;margin-top:5px;">
+            ${ex.mistakes.map(m => `<li>${m}</li>`).join("")}
+          </ul>
+        </div>
+
+        <div class="modal-actions">
+          <a class="modal-link primary" href="${ytUrl}" target="_blank" rel="noopener noreferrer">&#9654; Watch YouTube Demo &nearr;</a>
+          <a class="modal-link" href="${ex.guideUrl}" target="_blank" rel="noopener noreferrer">${ex.guideSource} Anatomy &amp; Guide &nearr;</a>
+        </div>
+      `;
+      document.getElementById("modalBackdrop").classList.add("open");
+      document.getElementById("closeModalBtn").addEventListener("click", closeGuide);
+    }
+
+    function closeGuide() {
+      document.getElementById("modalBackdrop").classList.remove("open");
+    }
+
+    function render() {
+      renderedList = [];
+      const container = document.getElementById("content");
+      container.innerHTML = SPLIT.map(day => {
+        const hidden = activeDay !== "all" && activeDay !== day.id ? "hidden" : "";
+        const cards = day.exercises.map((raw, i) => {
+          const ex = resolveEx(raw);
+          const listIdx = renderedList.push(ex) - 1;
+          const ytUrl = `https://www.youtube.com/watch?v=${ex.youtubeId}`;
+          const thumb = `https://i.ytimg.com/vi/${ex.youtubeId}/hqdefault.jpg`;
+          return `
+            <article class="card">
+              <a class="thumb-link" href="${ytUrl}" target="_blank" rel="noopener noreferrer" title="Watch ${ex.name} on YouTube">
+                <img src="${thumb}" alt="${ex.name}" loading="lazy" />
+                <span class="num-chip">#${i + 1}</span>
+                <span class="sets-chip">${ex.sets}</span>
+                <div class="play-badge">
+                  <div class="play-circle"><div class="play-triangle"></div></div>
+                </div>
+              </a>
+              <div class="card-body">
+                <div class="card-title">${ex.name}</div>
+                <div class="muscles">
+                  ${ex.muscles.map(m => `<span class="muscle-tag">${m}</span>`).join("")}
+                </div>
+                <ul class="cues">
+                  ${ex.cues.map(c => `<li>${c}</li>`).join("")}
+                </ul>
+                <div class="card-footer">
+                  <span class="rest-note">${ex.rest}</span>
+                  <div class="footer-links">
+                    <button class="guide-trigger" data-idx="${listIdx}">Quick Guide</button>
+                    <a href="${ex.guideUrl}" target="_blank" rel="noopener noreferrer">${ex.guideSource} &nearr;</a>
+                  </div>
+                </div>
+              </div>
+            </article>
+          `;
+        }).join("");
+
+        return `
+          <section class="day-section ${hidden}" id="${day.id}">
+            <div class="day-heading">
+              <h2>${day.title}</h2>
+              <span class="day-tag">${day.tag}</span>
+            </div>
+            <div class="cards">${cards}</div>
+          </section>
+        `;
+      }).join("");
+
+      container.querySelectorAll(".guide-trigger").forEach(btn => {
+        btn.addEventListener("click", () => openGuide(Number(btn.dataset.idx)));
+      });
+    }
+
+    document.querySelectorAll("#dayFilter button").forEach(btn => {
+      btn.addEventListener("click", () => {
+        activeDay = btn.dataset.day;
+        document.querySelectorAll("#dayFilter button").forEach(b => b.classList.toggle("active", b === btn));
+        render();
+      });
+    });
+
+    document.querySelectorAll("#benchToggle button").forEach(btn => {
+      btn.addEventListener("click", () => {
+        benchMode = btn.dataset.bench;
+        document.querySelectorAll("#benchToggle button").forEach(b => b.classList.toggle("active", b === btn));
+        render();
+      });
+    });
+
+    document.getElementById("modalBackdrop").addEventListener("click", (e) => {
+      if (e.target.id === "modalBackdrop") closeGuide();
+    });
+    window.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") closeGuide();
+    });
+
+    render();
+  </script>
+</body>
+</html>
